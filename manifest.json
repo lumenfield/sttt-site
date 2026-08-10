@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "files": {
+    "index.html": {"size": 6971},
+    "architecture.html": {"size": 2916},
+    "css/style.css": {"size": 5400},
+    "js/main.js": {"size": 1200},
+    "README.md": {"size": 1793},
+    "DEPLOY.md": {"size": 1339}
+  }
+}
