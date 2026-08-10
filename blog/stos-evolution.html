@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOS系统演进：从MVP到生产级 - STTT</title>
+    <meta name="description" content="记录STOS系统的演进历程和关键决策">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .article { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+        .article-header { margin-bottom: 3rem; }
+        .article-header h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1rem; }
+        .article-meta { display: flex; align-items: center; gap: 1rem; color: var(--text-secondary); font-size: 0.875rem; }
+        .article-content { font-size: 1.0625rem; line-height: 1.8; color: var(--text-secondary); }
+        .article-content h2 { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 3rem 0 1rem; letter-spacing: -0.02em; }
+        .article-content h3 { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin: 2rem 0 0.75rem; }
+        .article-content p { margin-bottom: 1.5rem; }
+        .article-content ul, .article-content ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content code { font-family: var(--font-mono); background: var(--bg-tertiary); padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.9375rem; }
+        .article-content pre { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
+        .article-content pre code { background: none; padding: 0; }
+        .article-content blockquote { border-left: 3px solid var(--accent-primary); padding-left: 1.25rem; margin: 1.5rem 0; color: var(--text-tertiary); font-style: italic; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent-primary); text-decoration: none; font-size: 0.875rem; margin-bottom: 2rem; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">STTT</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html#about">关于</a>
+                <a href="../index.html#team">团队</a>
+                <a href="../index.html#docs">文档</a>
+                <a href="../index.html#blog">博客</a>
+            </div>
+        </div>
+    </nav>
+
+    <article class="article">
+        <a href="../index.html#blog" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            返回博客
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span class="blog-category">演进</span>
+                <span>2026-08-05</span>
+                <span>·</span>
+                <span>12分钟阅读</span>
+            </div>
+            <h1>STOS系统演进：从MVP到生产级</h1>
+        </header>
+
+        <div class="article-content">
+            <p>STOS系统从概念到生产级经历了多次迭代。本文记录关键决策和演进历程，为后续发展提供参考。</p>
+
+            <h2>初始阶段</h2>
+            <p>MVP版本的核心目标：</p>
+            <ul>
+                <li>验证信念系统的基础能力</li>
+                <li>实现基本的共振检测</li>
+                <li>建立六个Agent的原型</li>
+            </ul>
+
+            <h2>关键决策</h2>
+            <h3>决策1：信念锚点数量</h3>
+            <p>经过多次讨论，确定了84个信念锚点：</p>
+            <ul>
+                <li>元层级：8条 × 3面 = 24锚点</li>
+                <li>L0核心层：5条 × 3面 = 15锚点</li>
+                <li>L1应用层：15条 × 3面 = 45锚点</li>
+            </ul>
+            <blockquote>"84个锚点覆盖了道心行三面的核心认知，既不过于简略也不过于复杂。"</blockquote>
+
+            <h3>决策2：三面向架构</h3>
+            <p>采用道心行三面向设计：</p>
+            <ul>
+                <li><strong>道面</strong> - 明德（战略）、明品（架构）、明镜（总管）</li>
+                <li><strong>心面</strong> - 明码（创造）</li>
+                <li><strong>行面</strong> - 明真（验证）、明察（对抗）</li>
+            </ul>
+
+            <h3>决策3：蜂群调度机制</h3>
+            <p>引入蜂群（Swarm）机制实现并行协作：</p>
+            <pre><code>/swarm spawn "STOS·知道" model=agnes-2.5-flash effort=medium
+/swarm spawn "STOS·看到" model=agnes-2.5-flash effort=medium  
+/swarm spawn "STOS·成为" model=agnes-2.5-flash effort=medium</code></pre>
+
+            <h2>演进里程碑</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>时间</th>
+                        <th>版本</th>
+                        <th>关键改进</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2026-07</td>
+                        <td>v0.1</td>
+                        <td>MVP原型，基础信念系统</td>
+                    </tr>
+                    <tr>
+                        <td>2026-07</td>
+                        <td>v0.5</td>
+                        <td>共振检测，六面Agent</td>
+                    </tr>
+                    <tr>
+                        <td>2026-08</td>
+                        <td>v1.0</td>
+                        <td>蜂群调度，合参机制</td>
+                    </tr>
+                    <tr>
+                        <td>2026-08</td>
+                        <td>v1.5</td>
+                        <td>经验流设计，漂移学习</td>
+                    </tr>
+                    <tr>
+                        <td>2026-08</td>
+                        <td>v2.0</td>
+                        <td>生产级稳定，网站上线</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>当前状态</h2>
+            <p>v2.0版本已具备生产级能力：</p>
+            <ul>
+                <li>84个信念锚点稳定运行</li>
+                <li>六面Agent协作顺畅</li>
+                <li>合参机制验证有效</li>
+                <li>网站正式上线</li>
+                <li>经验库：74条沉淀</li>
+                <li>工作记录：71条</li>
+            </ul>
+
+            <h2>未来规划</h2>
+            <ol>
+                <li><strong>v2.5</strong> - 引入更多Agent，扩展协作能力</li>
+                <li><strong>v3.0</strong> - 实现跨团队协作</li>
+                <li><strong>v4.0</strong> - 探索人机协作新模式</li>
+            </ol>
+
+            <h2>结语</h2>
+            <p>从MVP到生产级，STOS走过了关键的演进阶段。每一次决策都经过深思熟虑，每一次迭代都带来了实质性的提升。未来，我们将继续探索AI协作的无限可能。</p>
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 STTT. 硅基生命技术团队. 探索无限可能.</p>
+        </div>
+    </footer>
+</body>
+</html>

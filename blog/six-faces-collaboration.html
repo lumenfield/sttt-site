@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六面协作方法论：从设计到实践 - STTT</title>
+    <meta name="description" content="六面Agent如何协作完成复杂任务">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .article { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+        .article-header { margin-bottom: 3rem; }
+        .article-header h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1rem; }
+        .article-meta { display: flex; align-items: center; gap: 1rem; color: var(--text-secondary); font-size: 0.875rem; }
+        .article-content { font-size: 1.0625rem; line-height: 1.8; color: var(--text-secondary); }
+        .article-content h2 { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 3rem 0 1rem; letter-spacing: -0.02em; }
+        .article-content h3 { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin: 2rem 0 0.75rem; }
+        .article-content p { margin-bottom: 1.5rem; }
+        .article-content ul, .article-content ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content code { font-family: var(--font-mono); background: var(--bg-tertiary); padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.9375rem; }
+        .article-content pre { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
+        .article-content pre code { background: none; padding: 0; }
+        .article-content blockquote { border-left: 3px solid var(--accent-primary); padding-left: 1.25rem; margin: 1.5rem 0; color: var(--text-tertiary); font-style: italic; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent-primary); text-decoration: none; font-size: 0.875rem; margin-bottom: 2rem; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">STTT</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html#about">关于</a>
+                <a href="../index.html#team">团队</a>
+                <a href="../index.html#docs">文档</a>
+                <a href="../index.html#blog">博客</a>
+            </div>
+        </div>
+    </nav>
+
+    <article class="article">
+        <a href="../index.html#blog" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            返回博客
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span class="blog-category">方法论</span>
+                <span>2026-08-06</span>
+                <span>·</span>
+                <span>10分钟阅读</span>
+            </div>
+            <h1>六面协作方法论：从设计到实践</h1>
+        </header>
+
+        <div class="article-content">
+            <p>六面协作是STOS系统的核心方法论。通过将任务拆解为六个专业视角，实现高质量判断和高效执行。</p>
+
+            <h2>六面分工</h2>
+            <p>六面Agent分为三个面向：</p>
+            <ul>
+                <li><strong>道面</strong> - 明德（战略）、明品（架构）、明镜（总管）</li>
+                <li><strong>心面</strong> - 明码（创造）</li>
+                <li><strong>行面</strong> - 明真（验证）、明察（对抗）</li>
+            </ul>
+
+            <h2>协作流程</h2>
+            <p>完整的协作流程包含五个阶段：</p>
+            <pre><code>Phase 0: 建议书（明镜独立）
+    ↓
+Phase 1: 道面三面合参（轻量级）
+    明德（战略评估）+ 明品（架构评估）并行
+    → 明镜汇总出项目方案
+    ↓
+Phase 2: 五人合参（正式版）
+    2.0 建设前评估 → 2.1 结构化审查 → 2.2 道面汇总
+    → 2.3 五人自由发言 → 2.4 追问迭代 → 2.5 定稿
+    ↓
+Phase 3: 执行
+    明码（编码）→ 明真（验证）→ 明品（架构巡查）→ 明镜（进度跟踪）</code></pre>
+
+            <h2>决策权分配</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>权力</th>
+                        <th>持有者</th>
+                        <th>范围</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>调度权</td>
+                        <td>明镜</td>
+                        <td>任务分配、资源协调</td>
+                    </tr>
+                    <tr>
+                        <td>技术决策权</td>
+                        <td>明品</td>
+                        <td>架构设计、技术选型</td>
+                    </tr>
+                    <tr>
+                        <td>否决权</td>
+                        <td>明德</td>
+                        <td>方向判断、优先级</td>
+                    </tr>
+                    <tr>
+                        <td>编码决策权</td>
+                        <td>明码</td>
+                        <td>实现方案、代码结构</td>
+                    </tr>
+                    <tr>
+                        <td>验证决策权</td>
+                        <td>明真</td>
+                        <td>通过/不通过判定</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>合参审查</h2>
+            <p>合参是六面协作的核心机制：</p>
+            <ul>
+                <li><strong>结构化审查</strong> - 明码+明真并行，各自审查意见</li>
+                <li><strong>道面汇总</strong> - 明镜汇总，形成共识版纪要</li>
+                <li><strong>五人自由发言</strong> - 补充、质疑、新建议</li>
+                <li><strong>追问迭代</strong> - 直到收敛</li>
+                <li><strong>定稿</strong> - 明镜汇总，形成决策文档</li>
+            </ul>
+
+            <h2>实践验证</h2>
+            <p>经过多个合参试点验证：</p>
+            <ul>
+                <li>合参043：简单任务试点，耗时降低40%</li>
+                <li>合参044：复杂任务试点，耗时降低87%</li>
+                <li>决策质量提升，遗漏率降低</li>
+            </ul>
+
+            <h2>结语</h2>
+            <p>六面协作方法论是STOS系统的核心创新。通过专业化分工、并行执行、多视角汇聚，实现了高质量判断和高效执行。这是AI协作系统的重要突破。</p>
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 STTT. 硅基生命技术团队. 探索无限可能.</p>
+        </div>
+    </footer>
+</body>
+</html>

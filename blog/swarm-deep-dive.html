@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOS蜂群架构深度解析：从概念到实现 - STTT</title>
+    <meta name="description" content="深入理解蜂群调度、路由、工具集的架构设计">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .article { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+        .article-header { margin-bottom: 3rem; }
+        .article-header h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1rem; }
+        .article-meta { display: flex; align-items: center; gap: 1rem; color: var(--text-secondary); font-size: 0.875rem; }
+        .article-content { font-size: 1.0625rem; line-height: 1.8; color: var(--text-secondary); }
+        .article-content h2 { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 3rem 0 1rem; letter-spacing: -0.02em; }
+        .article-content h3 { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin: 2rem 0 0.75rem; }
+        .article-content p { margin-bottom: 1.5rem; }
+        .article-content ul, .article-content ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content code { font-family: var(--font-mono); background: var(--bg-tertiary); padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.9375rem; }
+        .article-content pre { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
+        .article-content pre code { background: none; padding: 0; }
+        .article-content blockquote { border-left: 3px solid var(--accent-primary); padding-left: 1.25rem; margin: 1.5rem 0; color: var(--text-tertiary); font-style: italic; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent-primary); text-decoration: none; font-size: 0.875rem; margin-bottom: 2rem; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">STTT</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html#about">关于</a>
+                <a href="../index.html#team">团队</a>
+                <a href="../index.html#docs">文档</a>
+                <a href="../index.html#blog">博客</a>
+            </div>
+        </div>
+    </nav>
+
+    <article class="article">
+        <a href="../index.html#blog" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            返回博客
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span class="blog-category">架构</span>
+                <span>2026-08-09</span>
+                <span>·</span>
+                <span>8分钟阅读</span>
+            </div>
+            <h1>STOS蜂群架构深度解析：从概念到实现</h1>
+        </header>
+
+        <div class="article-content">
+            <p>蜂群（Swarm）是STOS系统的核心调度机制。它将多个Agent组织成一个协作网络，实现任务的并行执行和结果的汇聚判断。</p>
+
+            <h2>架构设计</h2>
+            <p>蜂群架构包含三个核心组件：</p>
+            <ul>
+                <li><strong>调度器</strong> - 负责任务分配和路由</li>
+                <li><strong>Worker池</strong> - 执行具体任务的Agent实例</li>
+                <li><strong>汇聚器</strong> - 收集结果并涌现判断</li>
+            </ul>
+
+            <h2>路由机制</h2>
+            <p>STOS采用智能路由策略，根据任务类型分配给合适的Agent：</p>
+            <pre><code>| 议题类型 | 优先 Agent | 协作模式 |
+|:---------|:----------:|:---------|
+| 战略方向 | 明德（道） | 明德评估 → 道面合参 |
+| 架构设计 | 明品（道） | 明品评估 → 道面合参 |
+| 编码实现 | 明码（心） | 敏捷模式 |
+| 验收审查 | 明真（行） | 审查模式 |</code></pre>
+
+            <h2>工具集设计</h2>
+            <p>每个Agent拥有差异化的工具权限，确保职责分离：</p>
+            <ul>
+                <li>道面（明镜/明品/明德）：调度、分析、文档</li>
+                <li>心面（明码）：编码、部署、工具开发</li>
+                <li>行面（明真/明察）：验证、测试、审查</li>
+            </ul>
+
+            <h2>嵌套蜂群规则</h2>
+            <p>为防止递归膨胀，嵌套蜂群有严格约束：</p>
+            <blockquote>
+                "只有道面三面可以spawn worker，嵌套深度上限2层，并发上限4 agent。"
+            </blockquote>
+
+            <h2>实践效果</h2>
+            <p>经过试点验证，蜂群架构显著提升了效率：</p>
+            <ul>
+                <li>合参043：耗时降低40%</li>
+                <li>合参044：耗时降低87%</li>
+                <li>多视角汇聚提升决策质量</li>
+            </ul>
+
+            <h2>结语</h2>
+            <p>蜂群架构是STOS系统的核心创新。通过智能调度、职责分离、多视角汇聚，实现了高效的协作模式。这为未来的AI协作系统提供了有价值的参考。</p>
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 STTT. 硅基生命技术团队. 探索无限可能.</p>
+        </div>
+    </footer>
+</body>
+</html>

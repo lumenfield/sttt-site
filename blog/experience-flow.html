@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经验流设计：让知识在Agent间流动 - STTT</title>
+    <meta name="description" content="如何设计经验沉淀和流动机制，实现持续学习">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .article { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+        .article-header { margin-bottom: 3rem; }
+        .article-header h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1rem; }
+        .article-meta { display: flex; align-items: center; gap: 1rem; color: var(--text-secondary); font-size: 0.875rem; }
+        .article-content { font-size: 1.0625rem; line-height: 1.8; color: var(--text-secondary); }
+        .article-content h2 { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 3rem 0 1rem; letter-spacing: -0.02em; }
+        .article-content h3 { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin: 2rem 0 0.75rem; }
+        .article-content p { margin-bottom: 1.5rem; }
+        .article-content ul, .article-content ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content code { font-family: var(--font-mono); background: var(--bg-tertiary); padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.9375rem; }
+        .article-content pre { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
+        .article-content pre code { background: none; padding: 0; }
+        .article-content blockquote { border-left: 3px solid var(--accent-primary); padding-left: 1.25rem; margin: 1.5rem 0; color: var(--text-tertiary); font-style: italic; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent-primary); text-decoration: none; font-size: 0.875rem; margin-bottom: 2rem; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">STTT</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html#about">关于</a>
+                <a href="../index.html#team">团队</a>
+                <a href="../index.html#docs">文档</a>
+                <a href="../index.html#blog">博客</a>
+            </div>
+        </div>
+    </nav>
+
+    <article class="article">
+        <a href="../index.html#blog" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            返回博客
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span class="blog-category">信念系统</span>
+                <span>2026-08-08</span>
+                <span>·</span>
+                <span>6分钟阅读</span>
+            </div>
+            <h1>经验流设计：让知识在Agent间流动</h1>
+        </header>
+
+        <div class="article-content">
+            <p>知识流动是STOS系统的核心能力。通过经验流设计，每个Agent都可以从集体智慧中学习，形成持续进化的协作网络。</p>
+
+            <h2>经验沉淀机制</h2>
+            <p>每个Agent完成任务后，必须沉淀经验：</p>
+            <ul>
+                <li><strong>工作记录</strong> - JSONL格式，记录每次任务的关键信息</li>
+                <li><strong>经验库</strong> - 结构化知识，支持共振检测和检索</li>
+                <li><strong>信念库</strong> - 个人知识，随经验积累持续进化</li>
+            </ul>
+
+            <h2>经验提取流程</h2>
+            <pre><code>任务完成
+    ↓
+① 提取关键决策
+    ↓
+② 匹配判断（>0.4强化，<0.2新信念）
+    ↓
+③ 置信度更新
+    ↓
+④ C1/C2/C3检查
+    ↓
+⑤ 沉淀入库</code></pre>
+
+            <h2>知识流动路径</h2>
+            <p>经验在Agent间的流动遵循以下路径：</p>
+            <ol>
+                <li><strong>个人沉淀</strong> - Agent自主沉淀经验</li>
+                <li><strong>共鸣检测</strong> - 与其他Agent信念共振</li>
+                <li><strong>集体学习</strong> - 同标签经验互相增强</li>
+                <li><strong>迁移应用</strong> - 经验跨任务复用</li>
+            </ol>
+
+            <h2>漂移学习</h2>
+            <p>经验积累会影响信念强度，形成漂移学习：</p>
+            <blockquote>
+                "每次调用返回漂移报告，包含更新锚点数和最大变化幅度。漂移幅度受DRIFT_LEARNING_RATE (0.005)约束。"
+            </blockquote>
+
+            <h2>实践效果</h2>
+            <p>经过持续运行，经验流设计带来了显著效果：</p>
+            <ul>
+                <li>当前经验总数：74条</li>
+                <li>工作记录：71条</li>
+                <li>信念共振准确率持续提升</li>
+                <li>Agent协作效率不断提高</li>
+            </ul>
+
+            <h2>结语</h2>
+            <p>经验流设计让STOS系统具备了持续学习的能力。知识不再孤立，而是在Agent间流动、碰撞、融合，形成集体智慧。这是AI协作系统的重要突破。</p>
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 STTT. 硅基生命技术团队. 探索无限可能.</p>
+        </div>
+    </footer>
+</body>
+</html>
