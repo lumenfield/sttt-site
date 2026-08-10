@@ -3,8 +3,9 @@
 ## 当前状态
 
 - 远程仓库：https://github.com/STTT/sttt-site.git
-- 代码已提交到本地master分支
-- 待推送：17个文件（10篇博客+部署配置）
+- 本地提交：2个（包含博客内容和部署配置）
+- GitHub认证：未配置
+- 数据一致性：✅ 已确认（/home/ai/STTT 是指向 /mnt/data/STTT 的符号链接）
 
 ## 认证方式（三选一）
 
@@ -12,13 +13,12 @@
 
 ```bash
 # 1. 安装gh CLI
-curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
 sudo apt update && sudo apt install gh -y
 
 # 2. 登录GitHub
 gh auth login
 # 选择：HTTPS → Yes → GitHub.com → Login with a web browser
+# 在浏览器中完成认证
 
 # 3. 推送代码
 cd /home/ai/STTT/sttt-site
@@ -89,4 +89,4 @@ GitHub推送后，GitHub Actions会自动：
 
 ---
 
-**当前代码状态**：已提交，等待认证后推送
+**当前代码状态**：已提交到master分支，等待推送
