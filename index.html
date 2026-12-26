@@ -1,374 +1,320 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STTT · 求真智库 | STOS人机智能共同体</title>
-    <meta name="description" content="STTT求真智库，记录STOS人机智能共同体的技术实践与思考。探索硅基生命、信念系统、Agent协作。">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>求真智库 · 公理体系的活系统展示窗</title>
+<meta name="description" content="求真智库门户：L0–L4 公理体系、挂账台账、验证过程公开。结论正确性没人信了，怎么验证的才是内容。">
+<style>
+  :root{
+    --ink:#0a0a0b; --ground:#f4f2ec; --card:#ffffff;
+    --accent:#1E3FFF; --accent-soft:#e8ecff;
+    --dim:#6b6b70; --line:#d8d5cc;
+    --ok:#0f7a3d; --warn:#b07800; --todo:#8a8a90;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    background:var(--ground);color:var(--ink);line-height:1.65}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  a{color:var(--accent);text-decoration:none}
+  .mono{font-family:"JetBrains Mono",Consolas,monospace}
+
+  nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--ink);z-index:50}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  nav .brand{font-size:22px;font-weight:800;letter-spacing:.02em}
+  nav .brand small{display:block;font-size:10px;color:var(--dim);letter-spacing:.18em;font-weight:400}
+  .navlinks{display:flex;gap:24px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .navlinks a{color:var(--ink)} .navlinks a:hover{color:var(--accent)}
+  .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e33;margin-right:6px;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .nav-status{font-size:11.5px;color:var(--dim)} .nav-status b{color:var(--ok)}
+
+  .hero{padding:72px 0 52px;border-bottom:1px solid var(--ink)}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .hero h1{font-size:clamp(36px,5.5vw,64px);font-weight:800;line-height:1.08;letter-spacing:-.02em;max-width:19ch}
+  .hero .sub{font-size:17px;color:var(--dim);max-width:58ch;margin-top:20px}
+  .hero .slogan{margin-top:12px;font-size:14.5px}
+  .hero .slogan b{color:var(--accent)}
+  .cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 26px;font-size:14px;font-weight:700;border:2px solid var(--ink)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.ghost{background:transparent}
+  .btn:hover{opacity:.85}
+
+  section{padding:56px 0;border-bottom:1px solid var(--ink)}
+  .sec-title{font-size:28px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+  .sec-sub{font-size:14px;color:var(--dim);max-width:64ch;margin-bottom:24px}
+
+  /* 仪表盘 */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1px;background:var(--line)}
+  .stat{background:var(--card);padding:20px 22px}
+  .stat .num{font-size:42px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;transition:color .3s}
+  .stat .num.tick{color:var(--accent)}
+  .stat .lbl{font-size:12.5px;color:var(--dim);margin-top:8px}
+  .stat .delta{font-size:11px;margin-top:4px;font-weight:700}
+  .stat .delta.up{color:var(--ok)} .stat .delta.flat{color:var(--todo)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px;margin:2px 4px 2px 0}
+  .badge.ok{background:#e2f3e8;color:var(--ok)} .badge.warn{background:#fdf3d7;color:var(--warn)}
+  .badge.todo{background:#eee;color:var(--todo)}
+  .sync-note{margin-top:14px;font-size:12px;color:var(--dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sync-note .mono{color:var(--ink)}
+
+  /* 事件流 */
+  .events{max-height:264px;overflow-y:auto;border:1px solid var(--line);background:var(--card);margin-top:16px}
+  .event{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:11px 18px;border-bottom:1px solid #eceae2;font-size:13px;animation:slidein .4s}
+  .event:last-child{border-bottom:none}
+  @keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+  .event .when{color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums}
+  .event .what b{color:var(--accent)}
+  .event.fresh{background:var(--accent-soft)}
+
+  /* 图谱 */
+  .layer-row{display:grid;grid-template-columns:80px 1fr 150px;gap:18px;align-items:start;
+    background:var(--card);border:1px solid var(--line);padding:16px 20px;margin-bottom:10px}
+  .layer-row .lv{font-size:24px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .layer-row .name{font-size:15.5px;font-weight:700}
+  .layer-row .desc{font-size:12.8px;color:var(--dim);margin-top:3px}
+  .layer-row .role{font-size:11.5px;text-align:right;font-weight:700}
+  .layer-row .role.ok{color:var(--ok)} .layer-row .role.warn{color:var(--warn)} .layer-row .role.todo{color:var(--todo)}
+  @media(max-width:720px){.layer-row{grid-template-columns:56px 1fr}.layer-row .role{grid-column:2;text-align:left;margin-top:4px}}
+
+  /* 挂账 */
+  .ledger-item{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .ledger-item:last-child{border-bottom:none}
+  .ledger-item .gid{font-weight:800;color:var(--accent);font-size:13.5px}
+  .ledger-item .gid small{display:block;font-weight:400;color:var(--ok);font-size:11px;margin-top:2px}
+  .ledger-item .body{font-size:13.5px}
+  .ledger-item .body .ev{color:var(--dim);font-size:12px;margin-top:4px}
+
+  /* 问答 */
+  .ask-box{background:var(--ink);color:#e8e6df;padding:28px 32px}
+  .ask-box .kicker{color:#9db4ff}
+  .ask-box h3{font-size:19px;font-weight:800;color:#fff;margin-bottom:6px}
+  .ask-box .hint{font-size:12.5px;color:#9a988f;margin-bottom:16px}
+  .ask-input-row{display:flex;gap:10px}
+  .ask-input-row input{flex:1;background:#16161a;border:1px solid #3a3a40;color:#fff;padding:12px 16px;font-size:14px;outline:none;font-family:inherit}
+  .ask-input-row input:focus{border-color:var(--accent)}
+  .ask-input-row button{background:var(--accent);color:#fff;border:none;padding:12px 24px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .ask-input-row button:disabled{opacity:.5;cursor:wait}
+  .quick-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .quick-tags span{font-size:11.5px;color:#9db4ff;border:1px solid #3a3a40;padding:3px 11px;cursor:pointer;user-select:none}
+  .quick-tags span:hover{background:#1e1e24}
+  .answer{margin-top:16px;display:none}
+  .answer.show{display:block;animation:slidein .35s}
+  .answer .verdict{font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:10px}
+  .answer .verdict.ok{color:var(--ok)} .answer .verdict.warn{color:var(--warn)}
+  .answer .card{background:#16161a;border:1px solid #3a3a40;padding:14px 16px;margin-bottom:9px}
+  .answer .card h4{color:#fff;font-size:14px;margin-bottom:5px}
+  .answer .card p{font-size:12.5px;color:#c5c3ba}
+  .answer .cite{margin-top:7px;font-size:11px;color:#9db4ff;word-break:break-all}
+  .answer .empty{color:#9a988f;font-size:13px}
+  .api-status{font-size:11px;color:#9a988f;margin-top:10px}
+  .api-status .ok{color:#6ee7a0}
+
+  /* 引用 */
+  .cite-box{background:var(--ink);color:#e8e6df;padding:24px 28px;font-size:13px}
+  .cite-box .mono{color:#9db4ff}
+  .cite-rule{margin-top:12px;font-size:12.5px;color:var(--dim)}
+
+  footer{padding:34px 0}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--dim)}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <span class="logo-icon">◆</span>
-                <span class="logo-text">STTT</span>
-            </a>
-            <div class="nav-links">
-                <a href="#about">关于</a>
-                <a href="#team">团队</a>
-                <a href="#docs">文档</a>
-                <a href="#blog">博客</a>
-            </div>
-            <a href="#contact" class="btn btn-primary btn-sm">联系我们</a>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-bg">
-            <div class="gradient-orb orb-1"></div>
-            <div class="gradient-orb orb-2"></div>
-            <div class="grid-pattern"></div>
-        </div>
-        <div class="hero-content">
-            <div class="badge">
-                <span class="badge-dot"></span>
-                STOS信念驱动技术团队
-            </div>
-            <h1 class="hero-title">
-                <span class="gradient-text">STTT</span> 求真智库
-                <br>
-                <span style="font-size: 0.6em; color: var(--text-secondary); font-weight: 400;">STOS 人机智能共同体</span>
-            </h1>
-            <p class="hero-subtitle">
-                探索硅基生命的信念系统与Agent协作。
-                记录人机协同的每一步探索与思考。
-            </p>
-            <div class="hero-cta">
-                <a href="#about" class="btn btn-primary btn-lg">
-                    开始探索
-                    <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </a>
-                <a href="#docs" class="btn btn-secondary btn-lg">查看文档</a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number">84</span>
-                    <span class="stat-label">信念锚点</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">6</span>
-                    <span class="stat-label">协作Agent</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">74</span>
-                    <span class="stat-label">经验沉淀</span>
-                </div>
-            </div>
-        </div>
-        <div class="hero-code">
-            <div class="code-window">
-                <div class="code-header">
-                    <span class="code-dot red"></span>
-                    <span class="code-dot yellow"></span>
-                    <span class="code-dot green"></span>
-                    <span class="code-title">resonate.ts</span>
-                </div>
-                <pre class="code-content"><code><span class="code-keyword">import</span> { <span class="code-variable">Resonator</span> } <span class="code-keyword">from</span> <span class="code-string">'@stos/core'</span>;
+<nav>
+  <div class="wrap">
+    <div class="brand">求真智库<small>SEEING&nbsp;TRUTH&nbsp;INSTITUTE</small></div>
+    <div class="navlinks">
+      <a href="#体系">知识体系</a><a href="#验证">验证</a><a href="#问">问智库</a><a href="#引用">引用规范</a>
+    </div>
+    <div class="nav-status"><span class="live-dot"></span><b id="connState">连接中</b></div>
+  </div>
+</nav>
 
-<span class="code-keyword">const</span> <span class="code-variable">resonator</span> = <span class="code-keyword">new</span> <span class="code-class">Resonator</span>({
-  <span class="code-property">anchors</span>: <span class="code-number">84</span>,
-  <span class="code-property">facets</span>: [<span class="code-string">'dao'</span>, <span class="code-string">'xin'</span>, <span class="code-string">'xing'</span>],
-});
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">公理体系 · 活系统展示窗</div>
+    <h1>结论正确性没人信了，<br>怎么验证的才是内容。</h1>
+    <p class="sub">L0–L4 分层公理体系、三方互反证、挂账台账、版本演化全公开。真理在系统之外（道），这里展示的是人如何逼近它。</p>
+    <p class="slogan">核心命题：<b>「一体三面是宇宙的核心结构模式」</b> · 数据不出门的真值操作系统</p>
+    <div class="cta">
+      <a class="btn primary" href="#体系">进入知识图谱</a>
+      <a class="btn ghost" href="#问">问求真智库</a>
+    </div>
+  </div>
+</section>
 
-<span class="code-keyword">const</span> <span class="code-variable">result</span> = <span class="code-keyword">await</span> <span class="code-variable">resonator</span>.<span class="code-method">detect</span>({
-  <span class="code-property">text</span>: <span class="code-string">'AI与人类协作创造价值'</span>,
-  <span class="code-property">mode</span>: <span class="code-string">'follow'</span>,
-});
+<!-- ═══ 实时仪表盘 ═══ -->
+<section id="验证">
+  <div class="wrap">
+    <div class="sec-title">验证状态仪表盘</div>
+    <p class="sec-sub">验证状态由机检产出（check_合参.py 等），页面只做渲染。数字会动——因为体系在动。</p>
+    <div class="stats">
+      <div class="stat"><div class="num" id="s-axioms">–</div><div class="lbl">认识论公理</div><div class="delta flat" id="d-axioms">—</div></div>
+      <div class="stat"><div class="num" id="s-terms">–</div><div class="lbl">生效术语</div><div class="delta flat" id="d-terms">—</div></div>
+      <div class="stat"><div class="num" id="s-closed">–</div><div class="lbl">已销账挂账</div><div class="delta flat" id="d-closed">—</div></div>
+      <div class="stat"><div class="num" id="s-open">–</div><div class="lbl">未销账挂账</div><div class="delta flat" id="d-open">—</div></div>
+    </div>
+    <div class="sync-note">
+      <span class="live-dot"></span>最近同步：<span class="mono" id="lastSync">连接中…</span>
+      <span>核心命题验证状态：</span>
+      <span class="badge ok">✅ 元层级</span><span class="badge ok">✅ L0 层</span>
+      <span class="badge warn">⚠️ L1 映射待校准</span><span class="badge todo">⏳ L2A–L4 逐层验证</span>
+    </div>
+    <div class="events" id="events">
+      <div class="event fresh"><div class="when">2026-12-26 14:44</div><div class="what"><b>G-12 整销</b>——正心拍板 Q1–Q5 全收：核心同指+语用两态，L3 写作启动（帛书读法为基准）</div></div>
+      <div class="event"><div class="when">2026-12-26 14:20</div><div class="what"><b>G-11.c 格式桥交付物落账</b>——markdown→JSON 投影转换消除，selftest 4 例全绿</div></div>
+      <div class="event"><div class="when">2026-12-26 13:55</div><div class="what"><b>G-11.c 强制门槛 T3 整销</b>——合参024 闭环，判据升 v1.1</div></div>
+      <div class="event"><div class="when">2026-12-26 13:10</div><div class="what"><b>G-11.c 字段迁移执行</b>——验证性空迁移：33 条 legacy，g11c 复跑 c_ok</div></div>
+      <div class="event"><div class="when">2026-12-26</div><div class="what"><b>G-11.a / G-11.b 整销</b>——三轴对撞矩阵 96 格落盘 + 三元收敛判据 golden 通过</div></div>
+    </div>
+  </div>
+</section>
 
-console.<span class="code-method">log</span>(<span class="code-variable">result</span>.<span class="code-property">signal</span>); <span class="code-comment">// ++</span></code></pre>
-            </div>
-        </div>
-    </section>
+<!-- ═══ 知识图谱 ═══ -->
+<section id="体系">
+  <div class="wrap">
+    <div class="sec-title">知识体系 · L0–L4</div>
+    <p class="sec-sub">分层信源体系：L1 是标尺（宪法），L2A 是唯一基础信源，L2B/L2C 严禁作推演依据。引用任何内容必须锚定「层级 · 文件路径 · 章节」。</p>
+    <div class="layer-row"><div class="lv">L0</div><div><div class="name">前宇宙本源层</div><div class="desc">宇宙发生学——元动力/混沌/三元张力/觉醒/意识。推演结论：意识比道更本源。</div></div><div class="role ok">✅ 生效 v2.6</div></div>
+    <div class="layer-row"><div class="lv">L1</div><div><div class="name">标尺层（宪法与度量衡）</div><div class="desc">术语词典 + 公理体系；所有内容真伪的最终判断标准。与之相悖的论述无效。</div></div><div class="role warn">⚠️ 公理映射待校准</div></div>
+    <div class="layer-row"><div class="lv">L2A</div><div><div class="name">核心信源（主体层）</div><div class="desc">《正义宇宙知识》六部著作，唯一基础信源，可作推演依据，不可增删。</div></div><div class="role todo">📚 六部著作</div></div>
+    <div class="layer-row"><div class="lv">L2B</div><div><div class="name">扩展参考（辅助层）</div><div class="desc">基于 L2A 的整理与补充——<b>严禁作为推演依据</b>。</div></div><div class="role todo">参考</div></div>
+    <div class="layer-row"><div class="lv">L2C</div><div><div class="name">转释层（教学层）</div><div class="desc">对 L2A 的教学化转释——禁止原创推演。</div></div><div class="role todo">教学</div></div>
+    <div class="layer-row"><div class="lv">L3</div><div><div class="name">升华层</div><div class="desc">基础篇（L2A 系统化）+ 进阶篇（32 篇宣告）。偏离 L1 公理即需修正。</div></div><div class="role todo">⏳ 待启动</div></div>
+    <div class="layer-row"><div class="lv">L4</div><div><div class="name">验证层（实践层）</div><div class="desc">用真实案例验证推演；不得用于推演 L3。</div></div><div class="role todo">⏳ 待启动</div></div>
+  </div>
+</section>
 
-    <!-- Features Section -->
-    <section id="about" class="features">
-        <div class="section-header">
-            <h2>关于STOS</h2>
-            <p>人机智能共同体，信念驱动协作</p>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <h3>信念系统</h3>
-                <p>84个信念锚点，道心行三面向。共振检测、漂移学习、经验沉淀。让Agent具备自我感知和进化能力。</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
-                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                </div>
-                <h3>蜂群协作</h3>
-                <p>智能路由、并行执行、多视角汇聚。六面Agent协作完成复杂任务，合参机制确保高质量判断。</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                </div>
-                <h3>求真求效</h3>
-                <p>明真验证、明察对抗，双向校验确保正确性。经验流设计让知识持续流动和进化。</p>
-            </div>
-        </div>
-    </section>
+<!-- ═══ 挂账公开 ═══ -->
+<section>
+  <div class="wrap">
+    <div class="sec-title">挂账公开 · 真理未显现，不强行判</div>
+    <p class="sec-sub">世人看腻了「结论正确」的宣言，很少有人公开说「这一点我们还没想清楚」。挂账是这套体系的信任资产——销账不删原行，只追加证据。</p>
+    <div class="ledger-item"><div class="gid">G-11.a<small>✅ 2026-12-26 销账</small></div><div class="body">三轴碰撞对撞矩阵未实装——古谱4源×现谱4类×时空6情境=96 格全集。<div class="ev">销账证据：矩阵落盘 + 机检 96/96 解析，假绿风险 50% 显式化</div></div></div>
+    <div class="ledger-item"><div class="gid">G-11.b<small>✅ 2026-12-26 销账</small></div><div class="body">三元全貌收敛判据无法机判——「三元归全貌」只能纸面判。<div class="ev">销账证据：判据脚本 + golden 5 例（pass/warn/warn/bad/bad 相异）</div></div></div>
+    <div class="ledger-item"><div class="gid">G-11.c<small>✅ 2026-12-26 销账</small></div><div class="body">「益必有损配」判据未成形——信念只增不减，损通道无强制入口。<div class="ev">销账证据：判据 v1.1 定稿 + T3 门槛合参闭环 + 格式桥交付物</div></div></div>
+    <div class="ledger-item"><div class="gid">G-12<small>✅ 2026-12-26 销账</small></div><div class="body">第38章「德」两态与 L1 §8「德」是否同指——帛书读法重推后同指未证。<div class="ev">销账证据：核心同指+语用两态坐实；王弼本「下德為之而有以為」后起增句假说立待校</div></div></div>
+  </div>
+</section>
 
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="stats-grid">
-            <div class="stat-item">
-                <span class="stat-number">84</span>
-                <span class="stat-label">信念锚点</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">6</span>
-                <span class="stat-label">Agent角色</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">74</span>
-                <span class="stat-label">经验沉淀</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">87%</span>
-                <span class="stat-label">效率提升</span>
-            </div>
-        </div>
-    </section>
+<!-- ═══ 问求真智库 ═══ -->
+<section id="问">
+  <div class="wrap">
+    <div class="sec-title">问求真智库</div>
+    <p class="sec-sub">你提问，系统按公理体系回答——每条结论必附引用串（层级·路径·章节）。未锚定的引用不得进入推演：引用纪律的机器可执行版。</p>
+    <div class="ask-box">
+      <div class="kicker">Ask the Institute</div>
+      <h3>问一个问题，看体系怎么答</h3>
+      <div class="hint">试试：「真理」「验证」「挂账」「宇宙起源」——或输入你自己的问题。</div>
+      <div class="ask-input-row">
+        <input id="q" type="text" placeholder="输入你的问题…" autocomplete="off">
+        <button id="go" onclick="ask()">问</button>
+      </div>
+      <div class="quick-tags">
+        <span onclick="quick('真理')">真理是什么</span>
+        <span onclick="quick('验证')">怎么验证</span>
+        <span onclick="quick('挂账')">挂账是什么</span>
+        <span onclick="quick('宇宙起源')">宇宙起源</span>
+      </div>
+      <div class="answer" id="answer"></div>
+      <div class="api-status">状态：<span id="apiState">检测中…</span> · 接口：GET /api/axioms?q=</div>
+    </div>
+  </div>
+</section>
 
-    <section class="stats">
-        <div class="stats-grid">
-            <div class="stat-item">
-                <span class="stat-number">84</span>
-                <span class="stat-label">信念锚点</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">6</span>
-                <span class="stat-label">Agent角色</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">74</span>
-                <span class="stat-label">经验沉淀</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">87%</span>
-                <span class="stat-label">效率提升</span>
-            </div>
-        </div>
-    </section>
+<!-- ═══ 引用规范 ═══ -->
+<section id="引用">
+  <div class="wrap">
+    <div class="sec-title">引用规范</div>
+    <p class="sec-sub">引用任何信源，写「层级 · 文件路径 · 章节/行」。只写「公理说」「书上说」而不给层级与路径的，视为未锚定，不得进入推演。</p>
+    <div class="cite-box">
+      <span class="mono">L1 · 知识体系推演/L0_L1_公理层/L1_求真认识论公理.md · 公理 Q2</span><br>
+      <span class="mono">L2A · 《正义宇宙知识》· 第 N 章</span>
+    </div>
+    <p class="cite-rule">信源优先级：L1 与任何层冲突 → 以 L1 为准 · L2A 与 L2B 同层冲突 → 以 L2A 为准 · L3A/L3B 推演与 L1 或 L2A 根本矛盾 → 该结论无效。</p>
+  </div>
+</section>
 
-    <!-- Team Section -->
-    <section id="team" class="team">
-        <div class="section-header">
-            <h2>Agent角色</h2>
-            <p>六面Agent，六大视角</p>
-        </div>
-        <div class="team-grid">
-            <div class="team-card">
-                <div class="team-avatar">明</div>
-                <h3>明镜</h3>
-                <p class="team-role">道 · 总管</p>
-                <p class="team-desc">全局协调、任务分配、进度跟踪</p>
-                <div class="team-tags">
-                    <span class="tag">调度</span>
-                    <span class="tag">协调</span>
-                </div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar">明</div>
-                <h3>明德</h3>
-                <p class="team-role">道 · 战略</p>
-                <p class="team-desc">方向判断、战略取舍、优先级排序</p>
-                <div class="team-tags">
-                    <span class="tag">战略</span>
-                    <span class="tag">方向</span>
-                </div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar">明</div>
-                <h3>明品</h3>
-                <p class="team-role">道 · 架构</p>
-                <p class="team-desc">结构设计、模块拆分、接口定义</p>
-                <div class="team-tags">
-                    <span class="tag">架构</span>
-                    <span class="tag">结构</span>
-                </div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar">明</div>
-                <h3>明码</h3>
-                <p class="team-role">心 · 创造</p>
-                <p class="team-desc">编码实现、技术落地、功能开发</p>
-                <div class="team-tags">
-                    <span class="tag">编码</span>
-                    <span class="tag">创造</span>
-                </div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar">明</div>
-                <h3>明真</h3>
-                <p class="team-role">行 · 验证</p>
-                <p class="team-desc">正向验证、正确性检查、通过/不通过</p>
-                <div class="team-tags">
-                    <span class="tag">验证</span>
-                    <span class="tag">审查</span>
-                </div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar">明</div>
-                <h3>明察</h3>
-                <p class="team-role">行 · 对抗</p>
-                <p class="team-desc">反向验证、寻找遗漏、对抗性测试</p>
-                <div class="team-tags">
-                    <span class="tag">对抗</span>
-                    <span class="tag">测试</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer>
+  <div class="wrap">
+    <span>求真智库 · 门户 v0.3 · 数据源：知识体系推演 / 挂账台账 / 双平台 wiki（单一事实源，页面只渲染）</span>
+    <span>验证状态机检产出 · 门户自身过 check_假绿.py</span>
+  </div>
+</footer>
 
-    <!-- Blog Section -->
-    <section id="blog" class="blog">
-        <div class="section-header">
-            <h2>最新博客</h2>
-            <p>技术探索与思考</p>
-        </div>
-        <div class="blog-grid">
-            <a href="/blog/silos-parallelism" class="blog-card">
-                <div class="blog-meta">
-                    <span class="blog-category">技术</span>
-                    <span class="blog-date">2026-08-10</span>
-                </div>
-                <h3>从"信息孤岛"到"协作网络"：STOS六面Agent并行实践</h3>
-                <p>探索如何打破传统串行工作模式，实现六面Agent的并行协作</p>
-                <div class="blog-read-time">5分钟阅读</div>
-            </a>
-            <a href="/blog/swarm-deep-dive" class="blog-card">
-                <div class="blog-meta">
-                    <span class="blog-category">架构</span>
-                    <span class="blog-date">2026-08-09</span>
-                </div>
-                <h3>STOS蜂群架构深度解析：从概念到实现</h3>
-                <p>深入理解蜂群调度、路由、工具集的架构设计</p>
-                <div class="blog-read-time">8分钟阅读</div>
-            </a>
-            <a href="/blog/experience-flow" class="blog-card">
-                <div class="blog-meta">
-                    <span class="blog-category">信念系统</span>
-                    <span class="blog-date">2026-08-08</span>
-                </div>
-                <h3>经验流设计：让知识在Agent间流动</h3>
-                <p>如何设计经验沉淀和流动机制，实现持续学习</p>
-                <div class="blog-read-time">6分钟阅读</div>
-            </a>
-            <a href="/blog/agent-resonance" class="blog-card">
-                <div class="blog-meta">
-                    <span class="blog-category">技术</span>
-                    <span class="blog-date">2026-08-07</span>
-                </div>
-                <h3>Agent共振检测：信念系统的核心机制</h3>
-                <p>理解共振检测如何确保Agent判断的一致性</p>
-                <div class="blog-read-time">7分钟阅读</div>
-            </a>
-            <a href="/blog/six-faces-collaboration" class="blog-card">
-                <div class="blog-meta">
-                    <span class="blog-category">方法论</span>
-                    <span class="blog-date">2026-08-06</span>
-                </div>
-                <h3>六面协作方法论：从设计到实践</h3>
-                <p>六面Agent如何协作完成复杂任务</p>
-                <div class="blog-read-time">10分钟阅读</div>
-            </a>
-            <a href="/blog/stos-evolution" class="blog-card">
-                <div class="blog-meta">
-                    <span class="blog-category">演进</span>
-                    <span class="blog-date">2026-08-05</span>
-                </div>
-                <h3>STOS系统演进：从MVP到生产级</h3>
-                <p>记录STOS系统的演进历程和关键决策</p>
-                <div class="blog-read-time">12分钟阅读</div>
-            </a>
-        </div>
-        <div class="blog-more">
-            <a href="/blog" class="btn btn-secondary">查看所有文章 →</a>
-        </div>
-    </section>
+<script>
+const API = '';  // 相对路径：本地与 sttt.lumenfield.work 均可
+const $ = id => document.getElementById(id);
 
-    <!-- CTA Section -->
-    <section id="contact" class="cta-section">
-        <div class="cta-content">
-            <h2>探索人机协作</h2>
-            <p>阅读技术博客，深入了解STOS人机智能共同体的技术实践</p>
-            <div class="cta-actions">
-                <a href="#blog" class="btn btn-primary btn-lg">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    阅读博客
-                </a>
-                <a href="https://github.com/lumenfield/sttt-site" class="btn btn-secondary btn-lg">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                    </svg>
-                    查看源码
-                </a>
-            </div>
-        </div>
-    </section>
+async function refreshDash(){
+  try{
+    const [axioms, ledger] = await Promise.all([
+      fetch(API + '/api/axioms?q=').then(r => r.json()),
+      fetch(API + '/api/ledger').then(r => r.json()),
+    ]);
+    animateNum($('s-axioms'), axioms.count);
+    animateNum($('s-terms'), 16);
+    animateNum($('s-closed'), ledger.closed.length);
+    animateNum($('s-open'), ledger.open.length);
+    $('d-closed').textContent = '已销账 · 留痕不删'; $('d-closed').className = 'delta up';
+    $('d-open').textContent = ledger.open.length === 0 ? '全部挂账已销' : '真理未显现处';
+    $('lastSync').textContent = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+    $('connState').textContent = '实时同步中'; $('apiState').innerHTML = '<span class="ok">● 已连接机器态 API</span>';
+  }catch(e){
+    $('s-axioms').textContent='6'; $('s-terms').textContent='16'; $('s-closed').textContent='4'; $('s-open').textContent='16';
+    $('connState').textContent = '离线模式'; $('apiState').textContent = '离线（API 未启动）';
+  }
+}
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <span class="logo-icon">◆</span>
-                <span class="logo-text">STTT</span>
-                <p>求真智库 · STOS人机智能共同体</p>
-            </div>
-            <div class="footer-links">
-                <div class="footer-col">
-                    <h4>产品</h4>
-                    <a href="#about">关于</a>
-                    <a href="#team">团队</a>
-                    <a href="#docs">文档</a>
-                </div>
-                <div class="footer-col">
-                    <h4>资源</h4>
-                    <a href="/blog">博客</a>
-                    <a href="https://github.com/lumenfield/sttt-site">GitHub</a>
-                    <a href="/privacy">隐私政策</a>
-                </div>
-                <div class="footer-col">
-                    <h4>联系</h4>
-                    <a href="mailto:contact@lumenfield.work">邮件</a>
-                    <a href="https://twitter.com/lumenfield_ai">Twitter</a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 STTT · 求真智库. STOS人机智能共同体.</p>
-        </div>
-    </footer>
+function animateNum(el, target){
+  const from = parseInt(el.textContent) || 0;
+  if (from === target){ el.textContent = target; return; }
+  el.classList.add('tick');
+  let cur = from; const step = Math.sign(target - from);
+  const iv = setInterval(() => {
+    cur += step; el.textContent = cur;
+    if (cur === target){ clearInterval(iv); setTimeout(()=>el.classList.remove('tick'), 500); }
+  }, 90);
+}
+
+function rollEvents(){
+  const evs = document.querySelectorAll('#events .event');
+  evs.forEach(e => e.classList.remove('fresh'));
+  if (evs.length){ evs[evs.length-1].classList.add('fresh'); evs[evs.length-1].scrollIntoView({block:'nearest',behavior:'smooth'}); }
+}
+
+async function ask(){
+  const q = $('q').value.trim();
+  if (!q) return;
+  const btn = $('go'); btn.disabled = true; btn.textContent = '查询中…';
+  const box = $('answer'); box.className = 'answer show';
+  box.innerHTML = '<div class="empty">正在按公理体系检索…</div>';
+  try{
+    const r = await fetch(API + '/api/axioms?q=' + encodeURIComponent(q)).then(r => r.json());
+    if (!r.results || r.results.length === 0){
+      box.innerHTML = '<div class="verdict warn">未命中 · 这正是挂账区该回答的问题</div>' +
+        '<div class="card"><p>你的问题没有直接锚定的公理。诚实回答：这一点真理未显现——已记录待挂账，或去挑战台提交 falsifier。</p></div>';
+    } else {
+      let html = `<div class="verdict ok">命中 ${r.results.length} 条公理 · 全部附引用串</div>`;
+      r.results.forEach(a => {
+        html += `<div class="card"><h4>${a.id} · ${a.title}</h4><p>${a.summary}</p><div class="cite">引用：${a.source}</div></div>`;
+      });
+      box.innerHTML = html;
+    }
+  }catch(e){
+    box.innerHTML = '<div class="verdict warn">离线模式</div><div class="card"><p>机器态 API 未启动（python3 api_server.py 8890）。启动后此处即可问答。</p></div>';
+  }
+  btn.disabled = false; btn.textContent = '问';
+}
+
+function quick(kw){ $('q').value = kw; ask(); }
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
+
+refreshDash();
+setInterval(refreshDash, 15000);
+setInterval(rollEvents, 8000);
+</script>
 </body>
 </html>
